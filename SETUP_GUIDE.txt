@@ -1,0 +1,154 @@
+🦁 WILDLIFE CONSERVATION MANAGEMENT SYSTEM - QUICK SETUP GUIDE
+================================================================
+
+📋 PREREQUISITES
+----------------
+1. Python 3.7+ installed
+2. MySQL Server 5.7+ installed and running
+3. MySQL Workbench (optional, for easier database management)
+
+🚀 INSTALLATION STEPS (SUPER EASY!)
+------------------------------------
+
+STEP 1: Install Python Dependencies
+------------------------------------
+Open Command Prompt/Terminal and run:
+    pip install mysql-connector-python
+
+Or use the requirements file:
+    pip install -r requirements.txt
+
+
+STEP 2: Configure Database Connection
+--------------------------------------
+1. Open 'config.py' in a text editor
+2. Update the password field:
+    DB_CONFIG = {
+        'host': 'localhost',
+        'user': 'root',
+        'password': 'YOUR_MYSQL_PASSWORD',  # ← Change this
+        'database': 'wildlife_conservation'
+    }
+3. Save the file
+
+
+STEP 3: Run the Application
+----------------------------
+In Command Prompt/Terminal, run:
+    python main.py
+
+That's it! The application will:
+✅ Automatically create the database if it doesn't exist
+✅ Automatically create all tables if they don't exist
+✅ Automatically insert sample data on first run
+✅ Open the GUI window ready to use!
+
+No need to manually run SQL scripts!
+
+
+✅ VERIFICATION
+---------------
+After running main.py, you should see:
+- A window titled "Wildlife Tracking & Conservation Management System"
+- Green header with 🦁 icon
+- Sidebar menu with 6 options
+- Dashboard showing statistics with sample data
+
+If you see a database error:
+- Check MySQL is running (very important!)
+- Verify credentials in config.py (username and password)
+- Make sure MySQL user has permission to create databases
+
+The application automatically:
+✓ Creates 'wildlife_conservation' database
+✓ Creates all 5 tables (Species, Zone, Ranger, Animal, HealthCheck)
+✓ Inserts sample data (5 species, 4 zones, 4 rangers, 5 animals, 5 health checks)
+
+
+📊 SAMPLE DATA
+--------------
+The database comes pre-loaded with:
+✓ 5 Species (Bengal Tiger, Indian Elephant, etc.)
+✓ 4 Habitat Zones
+✓ 4 Rangers
+✓ 5 Animals with Tag IDs
+✓ 5 Health Check Records
+
+You can view this data immediately in the application!
+
+
+🎯 USAGE FLOW
+-------------
+1. Click "📊 Dashboard" to see overview
+2. Navigate through modules using sidebar
+3. Use forms to Add/Update/Delete records
+4. Click on table rows to load data into forms
+5. Try the search feature in Animal Registration
+6. Add a health check with "Critical" condition to see the alert!
+
+
+🔧 TROUBLESHOOTING
+------------------
+Problem: "No module named 'mysql'"
+Solution: Run: pip install mysql-connector-python
+
+Problem: "Access denied for user"
+Solution: Check username/password in config.py
+
+Problem: "Unknown database 'wildlife_conservation'"
+Solution: Run the database_schema.sql script again
+
+Problem: GUI not showing
+Solution: Tkinter comes with Python. On Linux, run:
+          sudo apt-get install python3-tk
+
+
+📁 PROJECT STRUCTURE
+--------------------
+wildlife_conservation/
+├── main.py                 # Main application entry point
+├── config.py              # Database configuration
+├── database.py            # Database connection handler
+├── dashboard.py           # Dashboard module
+├── species_module.py      # Species management
+├── animal_module.py       # Animal registration
+├── zone_module.py         # Habitat zone management
+├── ranger_module.py       # Ranger management
+├── health_module.py       # Health monitoring
+├── database_schema.sql    # Database creation script
+├── requirements.txt       # Python dependencies
+├── README.md             # Project documentation
+└── SETUP_GUIDE.txt       # This file
+
+
+🎓 PROJECT FEATURES
+-------------------
+✅ Complete CRUD operations on all modules
+✅ Foreign key relationships enforced
+✅ Unique Tag ID validation
+✅ Critical health condition alerts
+✅ Search and filter functionality
+✅ Dashboard with analytics
+✅ Professional color-coded UI
+✅ Sample data included
+
+
+💡 TIPS
+-------
+- Start by exploring the Dashboard
+- Add new species before registering animals
+- Create zones before assigning animals
+- Use the search feature to find animals by Tag ID
+- Health checks with "Critical" condition trigger alerts
+- Click table rows to edit existing records
+
+
+📞 SUPPORT
+----------
+For issues or questions about the project:
+- Check README.md for detailed documentation
+- Review database_schema.sql for table structures
+- Verify all prerequisites are installed
+
+
+🎉 ENJOY YOUR WILDLIFE CONSERVATION SYSTEM!

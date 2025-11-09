@@ -1,0 +1,307 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                                                                              ║
+║           WILDLIFE CONSERVATION MANAGEMENT SYSTEM                            ║
+║                   ENTITY-RELATIONSHIP DIAGRAM                                ║
+║                                                                              ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                              DETAILED ER DIAGRAM
+═══════════════════════════════════════════════════════════════════════════════
+
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                                                                             │
+│                            ┌──────────────────────┐                         │
+│                            │      SPECIES         │                         │
+│                            ├──────────────────────┤                         │
+│                            │ 🔑 Species_ID (PK)   │                         │
+│                            │    Name              │                         │
+│                            │    Category          │                         │
+│                            │    Diet              │                         │
+│                            │    Avg_Lifespan      │                         │
+│                            │    Habitat           │                         │
+│                            │    Conservation_     │                         │
+│                            │      Status          │                         │
+│                            └──────────┬───────────┘                         │
+│                                       │                                     │
+│                                       │ 1                                   │
+│                                       │                                     │
+│                                       │ BELONGS TO                          │
+│                                       │                                     │
+│                                       │ M                                   │
+│                                       │                                     │
+│                                       ▼                                     │
+│                            ┌──────────────────────┐                         │
+│                            │      ANIMAL          │                         │
+│                            ├──────────────────────┤                         │
+│                            │ 🔑 Animal_ID (PK)    │                         │
+│                            │    Nickname          │                         │
+│                            │    Sex               │                         │
+│                            │    Age               │                         │
+│                            │ 🔒 Tag_ID (UNIQUE)   │                         │
+│                            │ 🔗 Species_ID (FK)   │───────────┐             │
+│                            │ 🔗 Zone_ID (FK)      │───────┐   │             │
+│                            │    Registration_Date │       │   │             │
+│                            └──────────┬───────────┘       │   │             │
+│                                       │                   │   │             │
+│                                       │ 1                 │   │             │
+│                                       │                   │   │             │
+│                                       │ HAS               │   │             │
+│                                       │                   │   │             │
+│                                       │ M                 │   │             │
+│                                       │                   │   │             │
+│                                       ▼                   │   │             │
+│                            ┌──────────────────────┐       │   │             │
+│                            │   HEALTHCHECK        │       │   │             │
+│                            ├──────────────────────┤       │   │             │
+│                            │ 🔑 Check_ID (PK)     │       │   │             │
+│                            │ 🔗 Animal_ID (FK)    │───────┘   │             │
+│                            │ 🔗 Ranger_ID (FK)    │───┐       │             │
+│                            │    CheckDate         │   │       │             │
+│                            │    Weight            │   │       │             │
+│                            │    Condition         │   │       │             │
+│                            │    Notes             │   │       │             │
+│                            └──────────────────────┘   │       │             │
+│                                       ▲               │       │             │
+│                                       │               │       │             │
+│                                       │ M             │       │             │
+│                                       │               │       │             │
+│                                       │ CONDUCTED BY  │       │             │
+│                                       │               │       │             │
+│                                       │ 1             │       │             │
+│                                       │               │       │             │
+│                            ┌──────────┴───────────┐   │       │             │
+│                            │      RANGER          │   │       │             │
+│                            ├──────────────────────┤   │       │             │
+│                            │ 🔑 Ranger_ID (PK)    │◄──┘       │             │
+│                            │    Name              │           │             │
+│                            │    Rank              │           │             │
+│                            │ 🔒 Phone (UNIQUE)    │           │             │
+│                            │    Email             │           │             │
+│                            │ 🔗 Zone_ID (FK)      │───┐       │             │
+│                            └──────────────────────┘   │       │             │
+│                                       ▲               │       │             │
+│                                       │               │       │             │
+│                                       │ M             │       │             │
+│                                       │               │       │             │
+│                                       │ ASSIGNED TO   │       │             │
+│                                       │               │       │             │
+│                                       │ 1             │       │             │
+│                                       │               │       │             │
+│                            ┌──────────┴───────────┐   │       │             │
+│                            │       ZONE           │◄──┘       │             │
+│                            ├──────────────────────┤           │             │
+│                            │ 🔑 Zone_ID (PK)      │◄──────────┘             │
+│                            │    Name              │                         │
+│                            │    Region            │                         │
+│                            │    Climate           │                         │
+│                            │    Area_SqKm         │                         │
+│                            └──────────────────────┘                         │
+│                                       ▲                                     │
+│                                       │                                     │
+│                                       │ 1                                   │
+│                                       │                                     │
+│                                       │ LIVES IN                            │
+│                                       │                                     │
+│                                       │ M                                   │
+│                                       │                                     │
+│                                       └─────────────────────────────────────┤
+│                                                                             │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                                  LEGEND
+═══════════════════════════════════════════════════════════════════════════════
+
+🔑 = Primary Key (PK)
+🔗 = Foreign Key (FK)
+🔒 = Unique Constraint
+1  = One (Cardinality)
+M  = Many (Cardinality)
+─► = Relationship direction (points to parent table)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            RELATIONSHIP DETAILS
+═══════════════════════════════════════════════════════════════════════════════
+
+1. SPECIES ──(1:M)──► ANIMAL
+   └─ One species can have many animals
+   └─ Each animal belongs to one species
+   └─ Foreign Key: Animal.Species_ID → Species.Species_ID
+   └─ On Delete: CASCADE (delete animals if species deleted)
+
+2. ZONE ──(1:M)──► ANIMAL
+   └─ One zone can contain many animals
+   └─ Each animal lives in one zone
+   └─ Foreign Key: Animal.Zone_ID → Zone.Zone_ID
+   └─ On Delete: SET NULL (keep animal if zone deleted)
+
+3. ZONE ──(1:M)──► RANGER
+   └─ One zone can have many rangers
+   └─ Each ranger is assigned to one zone
+   └─ Foreign Key: Ranger.Zone_ID → Zone.Zone_ID
+   └─ On Delete: SET NULL (keep ranger if zone deleted)
+
+4. ANIMAL ──(1:M)──► HEALTHCHECK
+   └─ One animal can have many health checks
+   └─ Each health check is for one animal
+   └─ Foreign Key: HealthCheck.Animal_ID → Animal.Animal_ID
+   └─ On Delete: CASCADE (delete health records if animal deleted)
+
+5. RANGER ──(1:M)──► HEALTHCHECK
+   └─ One ranger can conduct many health checks
+   └─ Each health check is conducted by one ranger
+   └─ Foreign Key: HealthCheck.Ranger_ID → Ranger.Ranger_ID
+   └─ On Delete: SET NULL (keep health record if ranger deleted)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          PRIMARY KEYS (PK) SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────┬─────────────────┬──────────────────┬─────────────────────────┐
+│ Table        │ Primary Key     │ Data Type        │ Generation Method       │
+├──────────────┼─────────────────┼──────────────────┼─────────────────────────┤
+│ Species      │ Species_ID      │ VARCHAR(10)      │ Manual (e.g., SP01)     │
+│ Zone         │ Zone_ID         │ VARCHAR(10)      │ Manual (e.g., Z001)     │
+│ Ranger       │ Ranger_ID       │ VARCHAR(10)      │ Manual (e.g., R-45)     │
+│ Animal       │ Animal_ID       │ INT              │ AUTO_INCREMENT          │
+│ HealthCheck  │ Check_ID        │ VARCHAR(10)      │ Manual (e.g., HC095)    │
+└──────────────┴─────────────────┴──────────────────┴─────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          FOREIGN KEYS (FK) SUMMARY
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────┬─────────────────┬──────────────────────┬──────────────────────┐
+│ Child Table  │ Foreign Key     │ References           │ On Delete Action     │
+├──────────────┼─────────────────┼──────────────────────┼──────────────────────┤
+│ Animal       │ Species_ID      │ Species(Species_ID)  │ CASCADE              │
+│ Animal       │ Zone_ID         │ Zone(Zone_ID)        │ SET NULL             │
+│ Ranger       │ Zone_ID         │ Zone(Zone_ID)        │ SET NULL             │
+│ HealthCheck  │ Animal_ID       │ Animal(Animal_ID)    │ CASCADE              │
+│ HealthCheck  │ Ranger_ID       │ Ranger(Ranger_ID)    │ SET NULL             │
+└──────────────┴─────────────────┴──────────────────────┴──────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            UNIQUE CONSTRAINTS
+═══════════════════════════════════════════════════════════════════════════════
+
+┌──────────────┬─────────────────┬──────────────────────────────────────────────┐
+│ Table        │ Column          │ Purpose                                      │
+├──────────────┼─────────────────┼──────────────────────────────────────────────┤
+│ Animal       │ Tag_ID          │ Each animal must have unique RFID/Tag ID     │
+│ Ranger       │ Phone           │ Each ranger must have unique phone number    │
+└──────────────┴─────────────────┴──────────────────────────────────────────────┘
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                              ENUM DATA TYPES
+═══════════════════════════════════════════════════════════════════════════════
+
+Animal.Sex:
+  ├─ Male
+  ├─ Female
+  └─ Unknown
+
+Species.Category:
+  ├─ Endangered
+  ├─ Vulnerable
+  ├─ Near Threatened
+  ├─ Least Concern
+  └─ Critically Endangered
+
+HealthCheck.Condition:
+  ├─ Excellent
+  ├─ Good
+  ├─ Fair
+  ├─ Poor
+  └─ Critical
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          CASCADE DELETE BEHAVIOR
+═══════════════════════════════════════════════════════════════════════════════
+
+DELETE Species (e.g., SP01)
+  └─► CASCADE DELETE all Animals with Species_ID = SP01
+      └─► CASCADE DELETE all HealthChecks for those Animals
+
+DELETE Animal (e.g., Animal_ID = 1)
+  └─► CASCADE DELETE all HealthChecks with Animal_ID = 1
+
+DELETE Zone (e.g., Z001)
+  └─► SET NULL for all Animals with Zone_ID = Z001
+  └─► SET NULL for all Rangers with Zone_ID = Z001
+
+DELETE Ranger (e.g., R-45)
+  └─► SET NULL for all HealthChecks with Ranger_ID = R-45
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            SAMPLE DATA FLOW
+═══════════════════════════════════════════════════════════════════════════════
+
+Example: Tracking "Sheru" the Bengal Tiger
+
+1. Species Table:
+   SP01 | Bengal Tiger | Endangered | Carnivore | 18 years
+
+2. Zone Table:
+   Z001 | Kanha Grasslands | Central India | Tropical Forest | 940 sq km
+
+3. Animal Table:
+   1 | Sheru | Male | 5 | TG-5678 | SP01 | Z001 | 2025-11-09
+   └─ Species_ID (SP01) links to Species table
+   └─ Zone_ID (Z001) links to Zone table
+
+4. Ranger Table:
+   R-45 | Suresh Meena | Senior Ranger | 9876543210 | suresh@wildlife.in | Z001
+   └─ Zone_ID (Z001) links to Zone table
+
+5. HealthCheck Table:
+   HC095 | 1 | R-45 | 2025-11-10 | 220 kg | Critical | Injury treated
+   └─ Animal_ID (1) links to Animal table (Sheru)
+   └─ Ranger_ID (R-45) links to Ranger table (Suresh Meena)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                          DATABASE INTEGRITY RULES
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ Cannot add Animal without valid Species_ID
+✓ Cannot add Animal with duplicate Tag_ID
+✓ Cannot add Ranger with duplicate Phone number
+✓ Cannot add HealthCheck without valid Animal_ID
+✓ Deleting Species automatically deletes all its Animals
+✓ Deleting Animal automatically deletes all its HealthChecks
+✓ Deleting Zone sets Animal.Zone_ID to NULL (not deleted)
+✓ Deleting Ranger sets HealthCheck.Ranger_ID to NULL (not deleted)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+                            NORMALIZATION STATUS
+═══════════════════════════════════════════════════════════════════════════════
+
+✓ First Normal Form (1NF)   - All attributes are atomic
+✓ Second Normal Form (2NF)  - No partial dependencies
+✓ Third Normal Form (3NF)   - No transitive dependencies
+
+Example of 3NF compliance:
+  ✗ BAD:  Animal table storing Species_Name directly (redundant)
+  ✓ GOOD: Animal table storing Species_ID, join to get Species_Name
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+Document Created: November 2025
+Database Version: MySQL 5.7+
+Schema Version: 1.0
+
+═══════════════════════════════════════════════════════════════════════════════
